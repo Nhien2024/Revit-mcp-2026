@@ -1,0 +1,13 @@
+# .NET build outputs
+plugin/bin/
+plugin/obj/
+*.user
+*.suo
+
+# Node.js
+server/node_modules/
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
