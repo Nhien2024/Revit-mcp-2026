@@ -302,7 +302,11 @@ namespace RevitMcp
                         return res == null ? JValue.CreateNull() : JToken.FromObject(res is ElementId eid ? (object)eid.Value : res);
                     }
                 default:
-                    throw new Exception("Unknown method: " + m);
+                    {
+                        var extra = CommandsExtra.TryRun(app, uidoc, doc, m, p);
+                        if (extra != null) return extra;
+                        throw new Exception("Unknown method: " + m);
+                    }
             }
         }
 

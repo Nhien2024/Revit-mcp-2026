@@ -77,6 +77,30 @@ tool("set_active_view", "Switch active view.", { viewId: id });
 // --- Document ---
 tool("save_document", "Save the active document.");
 tool("export", "Export pdf/ifc/image.", { format: z.enum(["pdf", "ifc", "image"]), folder: z.string(), fileName: z.string().optional(), viewIds: ids.optional() });
+// --- Structure ---
+tool("create_column", "Place a structural column (mm).", { pointMm: pt, levelName: lvl, topLevelName: lvl, familyName: z.string().optional(), typeName: z.string().optional(), typeId: id.optional() });
+tool("create_beam", "Create a structural beam between two points (mm).", { startMm: pt, endMm: pt, levelName: lvl, familyName: z.string().optional(), typeName: z.string().optional(), typeId: id.optional() });
+// --- Architecture ---
+tool("create_ceiling", "Create a ceiling from polygon points (mm).", { pointsMm: z.array(pt), levelName: lvl, heightOffsetMm: z.number().optional(), ceilingTypeId: id.optional() });
+tool("create_roof", "Create a footprint roof from polygon points (mm).", { pointsMm: z.array(pt), levelName: lvl, roofTypeId: id.optional() });
+tool("create_room", "Place a room at a 2D point (mm).", { pointMm: pt, levelName: lvl, name: z.string().optional(), number: z.string().optional() });
+// --- MEP ---
+tool("create_duct", "Create a duct between two 3D points (mm).", { startMm: pt, endMm: pt, levelName: lvl, systemTypeId: id.optional(), ductTypeId: id.optional() });
+tool("create_pipe", "Create a pipe between two 3D points (mm).", { startMm: pt, endMm: pt, levelName: lvl, systemTypeId: id.optional(), pipeTypeId: id.optional() });
+tool("create_cable_tray", "Create a cable tray between two 3D points (mm).", { startMm: pt, endMm: pt, levelName: lvl, trayTypeId: id.optional() });
+// --- Documentation ---
+tool("create_dimension", "Create a linear dimension across elements (e.g. grids/walls).", { elementIds: ids, startMm: pt, endMm: pt, viewId: id.optional() });
+tool("create_tag", "Place a category tag on an element.", { elementId: id, pointMm: pt, viewId: id.optional(), addLeader: z.boolean().optional() });
+tool("create_text_note", "Place a text note in a view.", { text: z.string(), pointMm: pt, viewId: id.optional(), textTypeId: id.optional() });
+tool("create_schedule", "Create a schedule for a category, optionally adding fields by name.", { category: z.string(), name: z.string().optional(), fields: z.array(z.string()).optional() });
+tool("create_section", "Create a section view along a line (mm).", { startMm: pt, endMm: pt, heightMm: z.number().optional(), depthMm: z.number().optional(), name: z.string().optional() });
+tool("set_view_template", "Assign (or clear if omitted) a view template on a view.", { viewId: id.optional(), templateId: id.optional(), templateName: z.string().optional() });
+// --- Model Management & QA ---
+tool("list_worksets", "List user worksets (if workshared).");
+tool("list_phases", "List project phases.");
+tool("list_materials", "List materials in the model.", { limit: id.optional() });
+tool("check_clashes", "Find intersecting elements between two categories.", { categoryA: z.string(), categoryB: z.string(), limit: id.optional() });
+tool("export_schedule_csv", "Export a schedule to CSV.", { scheduleId: id, folder: z.string(), fileName: z.string().optional() });
 // --- Escape hatch ---
 tool("execute_csharp",
   "Run arbitrary C# script against the Revit API (covers ANY tool group: MEP, structure, families, schedules, worksets, phases, etc). " +
